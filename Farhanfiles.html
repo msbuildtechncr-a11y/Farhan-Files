@@ -1,0 +1,105 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>the bombaclat storage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background: #000000;
+      margin: 1;
+    }
+    header {
+      background: #000000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    button {
+      background: #4a6cff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3a55cc;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #f1f1f1;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📁THE FILES OF FARHAN !</h1>
+  <p>https://drive.google.com/file/d/1VIMdyAddXPUX3XiFYh-lOgPFvSJANp8Q/view </p>
+</header>
+
+<div class="container">
+  <h2>discord.gg/rip_ashura0573</h2>
+  <input type="text" id="username" placeholder="Enter your name or ID" />
+  <button onclick="makeLink()">Generate My Link</button>
+  <p id="linkOutput"></p>
+
+  <hr>
+
+  <h2>Socials1</h2>
+  <input type="file" id="fileInput" multiple />
+  <button onclick="addFiles()">Add to My Drive</button>
+
+  <h3>Socials2</h3>
+  <ul id="fileList"></ul>
+</div>
+
+<script>
+  function makeLink() {
+    const name = document.getElementById("username").value.trim();
+    if (!name) {
+      alert("Enter a name first!");
+      return;
+    }
+    const link = window.location.origin + "/user/" + name;
+    document.getElementById("linkOutput").innerHTML =
+      "Your personalized link: <b>" + link + "</b>";
+  }
+
+  function addFiles() {
+    const input = document.getElementById("fileInput");
+    const list = document.getElementById("fileList");
+
+    for (let file of input.files) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>📄 ${file.name}</span><span>${(file.size/1024).toFixed(1)} KB</span>`;
+      list.appendChild(li);
+    }
+  }
+</script>
+
+</body>
+</html>
